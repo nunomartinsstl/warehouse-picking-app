@@ -666,6 +666,8 @@ export const PickerInterface: React.FC<{
         if (selectedOrderId) {
             try {
                 const currentUserIdentifier = user?.username || user?.email || 'unknown';
+                console.log("Current User Role is:", user?.role);
+                console.log("Current UID is:", user?.uid);
                 await updateOrderStatus(selectedOrderId, 'IN PROCESS', currentUserIdentifier);
             } catch (error: any) {
                 console.error("Failed to update status to IN PROCESS:", error);
@@ -709,7 +711,7 @@ export const PickerInterface: React.FC<{
             setCompletedSessions(newHistory);
             localStorage.setItem('picker_history', JSON.stringify(newHistory));
             
-            alert("Encomenda finalizada e enviada para a Cloud!");
+            alert("Encomenda finalizada e registada!");
             
             localStorage.removeItem('picker_current_session');
             setPickingTasks([]);
@@ -1484,7 +1486,7 @@ export const PickerInterface: React.FC<{
                              <Search size={18} /> Pesquisar Stock
                          </button>
 
-                         {user && user.role === 'ADMIN' && (
+                         {user && (user.role === 'ADMIN' || user.role === 'LOGISTICA' || user.role === 'LOGÍSTICA') && (
                             <button 
                                 onClick={() => fileInputRef.current?.click()} 
                                 className="w-full bg-gray-100 dark:bg-[#1e2736] hover:bg-gray-200 dark:hover:bg-[#263238] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#37474f] py-3 rounded-lg font-bold flex justify-center items-center gap-2 transition-colors text-sm"
@@ -1788,7 +1790,7 @@ export const PickerInterface: React.FC<{
                                 setConfirmModal({
                                     isOpen: true,
                                     title: 'Concluir Encomenda',
-                                    message: 'Tem a certeza que deseja finalizar a encomenda e enviar para a Cloud?',
+                                    message: 'Tem a certeza que deseja finalizar e registar a encomenda?',
                                     type: 'success',
                                     onConfirm: () => {
                                         setConfirmModal(prev => ({ ...prev, isOpen: false }));

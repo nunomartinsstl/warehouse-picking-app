@@ -370,15 +370,15 @@ export const revertOrderToOpen = async (orderId: string) => {
     const database = ensureDb();
     const updates: any = {};
     
-    updates[`/nexus_orders/${orderId}/status`] = 'OPEN';
-    updates[`/nexus_orders/${orderId}/completedAt`] = null;
-    updates[`/nexus_orders/${orderId}/pickedBy`] = null;
-    updates[`/nexus_orders/${orderId}/pickedItems`] = null;
-    updates[`/nexus_orders/${orderId}/excelReport`] = null;
-    updates[`/nexus_orders/${orderId}/exportData`] = null;
+    updates.status = 'OPEN';
+    updates.completedAt = null;
+    updates.pickedBy = null;
+    updates.pickedItems = null;
+    updates.excelReport = null;
+    updates.exportData = null;
 
     try {
-        await database.ref().update(updates);
+        await database.ref(`nexus_orders/${orderId}`).update(updates);
         console.log(`Order ${orderId} reverted to OPEN. Picking data cleared.`);
     } catch (e) {
         console.error(`Error reverting order ${orderId}:`, e);
@@ -390,18 +390,18 @@ export const updateOrderStatus = async (orderId: string, newStatus: 'OPEN' | 'IN
     const database = ensureDb();
     
     const updates: any = {};
-    updates[`/nexus_orders/${orderId}/status`] = newStatus;
+    updates.status = newStatus;
     
     if (newStatus === 'COMPLETED') {
-        updates[`/nexus_orders/${orderId}/completedAt`] = new Date().toISOString();
+        updates.completedAt = new Date().toISOString();
     }
 
     if (pickedBy) {
-        updates[`/nexus_orders/${orderId}/pickedBy`] = pickedBy;
+        updates.pickedBy = pickedBy;
     }
 
     try {
-        await database.ref().update(updates);
+        await database.ref(`nexus_orders/${orderId}`).update(updates);
         console.log(`Order ${orderId} updated to ${newStatus}`);
     } catch (e) {
         console.error(`Error updating order ${orderId}:`, e);
@@ -511,11 +511,11 @@ export const markOrderComplete = async (orderId: string, pickedItems: PickingTas
     const database = ensureDb();
     const updates: any = {};
     
-    updates[`/nexus_orders/${orderId}/status`] = 'COMPLETED';
-    updates[`/nexus_orders/${orderId}/completedAt`] = new Date().toISOString();
-    updates[`/nexus_orders/${orderId}/pickedBy`] = pickerInfo;
+    updates.status = 'COMPLETED';
+    updates.completedAt = new Date().toISOString();
+    updates.pickedBy = pickerInfo;
     
-    updates[`/nexus_orders/${orderId}/pickedItems`] = pickedItems;
+    updates.pickedItems = pickedItems;
     
     const exportData = pickedItems.map((task, index) => ({
         Itm: (index + 1) * 10,
@@ -531,15 +531,15 @@ export const markOrderComplete = async (orderId: string, pickedItems: PickingTas
         DtRemessa: new Date().toLocaleDateString('pt-PT')
     }));
 
-    updates[`/nexus_orders/${orderId}/exportData`] = exportData;
+    updates.exportData = exportData;
 
     if (excelReportBase64) {
-        updates[`/nexus_orders/${orderId}/excelReport`] = excelReportBase64;
+        updates.excelReport = excelReportBase64;
     }
 
     try {
         // 1. Update Order Status
-        await database.ref().update(updates);
+        await database.ref(`nexus_orders/${orderId}`).update(updates);
         console.log(`Order ${orderId} completed and results uploaded.`);
 
         // 2. Decrement Stock

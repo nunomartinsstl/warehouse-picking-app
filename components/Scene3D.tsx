@@ -66,13 +66,12 @@ interface Point { x: number, z: number }
 interface Obstacle { minX: number, maxX: number, minZ: number, maxZ: number }
 interface FloorData { obstacles: Obstacle[], bounds: Obstacle }
 
-const getGridKey = (p: Point) => `${Math.round(p.x)},${Math.round(p.z)}`;
+const getGridKey = (p: Point) => `${p.x.toFixed(1)},${p.z.toFixed(1)}`;
 
 const isBlocked = (p: Point, obstacles: Obstacle[]): boolean => {
     // Check if point is inside any obstacle
-    // We assume point is integer grid, obstacle bounds are floats
     // We consider a node blocked if it falls strictly inside the obstacle padding
-    const padding = 0.5;
+    const padding = 0.25;
     for (const obs of obstacles) {
         if (p.x >= obs.minX - padding && p.x <= obs.maxX + padding && 
             p.z >= obs.minZ - padding && p.z <= obs.maxZ + padding) {
@@ -91,7 +90,7 @@ const findNearestWalkable = (p: Point, obstacles: Obstacle[], bounds: Obstacle):
     
     // Limit search to avoid hanging if map is broken
     let iterations = 0;
-    const MAX_SEARCH = 500;
+    const MAX_SEARCH = 1000;
 
     while (queue.length > 0 && iterations < MAX_SEARCH) {
         iterations++;
@@ -124,22 +123,36 @@ const findNearestWalkable = (p: Point, obstacles: Obstacle[], bounds: Obstacle):
     return p; // Fallback
 };
 
+class PriorityQueue<T> {
+    private elements: { item: T; priority: number }[] = [];
+    enqueue(item: T, priority: number) {
+        let added = false;
+        for (let i = 0; i < this.elements.length; i++) {
+            if (priority < this.elements[i].priority) {
+                this.elements.splice(i, 0, { item, priority });
+                added = true; break;
+            }
+        }
+        if (!added) this.elements.push({ item, priority });
+    }
+    dequeue() { return this.elements.shift()?.item; }
+    isEmpty() { return this.elements.length === 0; }
+}
+
 const findPathAStar = (
     start: THREE.Vector3, 
     end: THREE.Vector3, 
     floorData: FloorData | undefined
 ): THREE.Vector3[] => {
-    // If no obstacle data, fallback to direct L-shape
     if (!floorData) {
         return [start, new THREE.Vector3(start.x, 0.5, end.z), end];
     }
 
     const { obstacles, bounds } = floorData;
     
-    // 1. Resolve Start and End to nearest Walkable Nodes
-    // Because picking locations are often "inside" the rack volume, we must find the adjacent aisle.
-    const rawStart = { x: Math.round(start.x), z: Math.round(start.z) };
-    const rawEnd = { x: Math.round(end.x), z: Math.round(end.z) };
+    const alignToGrid = (v: number) => Math.round(v);
+    const rawStart = { x: alignToGrid(start.x), z: alignToGrid(start.z) };
+    const rawEnd = { x: alignToGrid(end.x), z: alignToGrid(end.z) };
 
     const gridStart = findNearestWalkable(rawStart, obstacles, bounds);
     const gridEnd = findNearestWalkable(rawEnd, obstacles, bounds);
@@ -147,8 +160,9 @@ const findPathAStar = (
     const startKey = getGridKey(gridStart);
     const endKey = getGridKey(gridEnd);
 
-    // Standard A*
-    const openSet: Point[] = [gridStart];
+    const openSet = new PriorityQueue<Point>();
+    openSet.enqueue(gridStart, 0);
+
     const cameFrom = new Map<string, Point>();
     const gScore = new Map<string, number>();
     const fScore = new Map<string, number>();
@@ -157,22 +171,18 @@ const findPathAStar = (
     fScore.set(startKey, Math.abs(gridStart.x - gridEnd.x) + Math.abs(gridStart.z - gridEnd.z));
 
     const openSetHash = new Set<string>([startKey]);
-    
     let iterations = 0;
-    const MAX_ITERATIONS = 5000; 
+    const MAX_ITERATIONS = 40000; 
 
-    while (openSet.length > 0) {
+    while (!openSet.isEmpty()) {
         iterations++;
         if (iterations > MAX_ITERATIONS) break;
 
-        // Sort by F-score
-        openSet.sort((a, b) => (fScore.get(getGridKey(a)) || Infinity) - (fScore.get(getGridKey(b)) || Infinity));
-        
-        const current = openSet.shift()!;
+        const current = openSet.dequeue()!;
         const currentKey = getGridKey(current);
         openSetHash.delete(currentKey);
 
-        if (current.x === gridEnd.x && current.z === gridEnd.z) {
+        if (currentKey === endKey) {
             return reconstructPath(cameFrom, current, start, end);
         }
 
@@ -185,13 +195,9 @@ const findPathAStar = (
 
         for (const neighbor of neighbors) {
             if (neighbor.x < bounds.minX || neighbor.x > bounds.maxX || 
-                neighbor.z < bounds.minZ || neighbor.z > bounds.maxZ) {
-                continue;
-            }
+                neighbor.z < bounds.minZ || neighbor.z > bounds.maxZ) { continue; }
 
-            if (isBlocked(neighbor, obstacles)) {
-                continue;
-            }
+            if (isBlocked(neighbor, obstacles)) continue;
 
             const neighborKey = getGridKey(neighbor);
             const tentativeG = (gScore.get(currentKey) || Infinity) + 1;
@@ -199,17 +205,21 @@ const findPathAStar = (
             if (tentativeG < (gScore.get(neighborKey) || Infinity)) {
                 cameFrom.set(neighborKey, current);
                 gScore.set(neighborKey, tentativeG);
-                fScore.set(neighborKey, tentativeG + (Math.abs(neighbor.x - gridEnd.x) + Math.abs(neighbor.z - gridEnd.z)));
+                const heuristic = Math.abs(neighbor.x - gridEnd.x) + Math.abs(neighbor.z - gridEnd.z);
+                const finalF = tentativeG + heuristic;
+                fScore.set(neighborKey, finalF);
                 
                 if (!openSetHash.has(neighborKey)) {
-                    openSet.push(neighbor);
+                    openSet.enqueue(neighbor, finalF);
                     openSetHash.add(neighborKey);
                 }
             }
         }
     }
 
-    // Fallback if no path found (e.g., disjoint areas)
+    if (iterations > MAX_ITERATIONS) console.warn("A* failed! MAX_ITERATIONS exceeded.");
+    else console.warn("A* failed! Open set empty.");
+
     return [start, new THREE.Vector3(start.x, 0.5, end.z), end];
 };
 
@@ -467,18 +477,8 @@ const WarehouseContent: React.FC<SceneProps> = ({ visualLayout, layoutCoords, ta
               fMaxZ = Math.max(fMaxZ, b.maxZ);
           });
 
-          // 3. Extend "Wall" units
-          // If a unit is within this threshold of the total bounds, treat the gap as filled (wall).
-          const WALL_THRESHOLD = 3.0; // 3 meters
-          const EXTENSION = 20.0; // Push obstacle out significantly to form a boundary
-
           const obstacles = unitBoxes.map(b => {
-              let { minX, maxX, minZ, maxZ } = b;
-              if (Math.abs(minX - fMinX) < WALL_THRESHOLD) minX -= EXTENSION;
-              if (Math.abs(maxX - fMaxX) < WALL_THRESHOLD) maxX += EXTENSION;
-              if (Math.abs(minZ - fMinZ) < WALL_THRESHOLD) minZ -= EXTENSION;
-              if (Math.abs(maxZ - fMaxZ) < WALL_THRESHOLD) maxZ += EXTENSION;
-              return { minX, maxX, minZ, maxZ };
+              return { minX: b.minX, maxX: b.maxX, minZ: b.minZ, maxZ: b.maxZ };
           });
 
           map.set(floor.id, {
