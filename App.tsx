@@ -279,7 +279,7 @@ const App: React.FC = () => {
           <div className="w-full min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center p-4 font-sans overflow-y-auto">
               <div className="mb-6 md:mb-12 text-center mt-4 md:mt-0">
                   <h2 className="text-2xl md:text-3xl font-bold mb-1 md:mb-2">Bem-vindo</h2>
-                  <p className="text-gray-400 text-sm md:text-base">Selecione o modo de operação</p>
+                  <p className="text-gray-400 text-sm md:text-base">Selecione o que pretende fazer</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6 w-full max-w-4xl">

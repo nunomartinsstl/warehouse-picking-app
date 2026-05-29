@@ -667,9 +667,9 @@ export const PickerInterface: React.FC<{
             try {
                 const currentUserIdentifier = user?.username || user?.email || 'unknown';
                 await updateOrderStatus(selectedOrderId, 'IN PROCESS', currentUserIdentifier);
-            } catch (error) {
+            } catch (error: any) {
                 console.error("Failed to update status to IN PROCESS:", error);
-                alert("Erro ao atualizar estado da encomenda. Verifique a conexão.");
+                alert(`Erro ao atualizar estado da encomenda. Detalhe: ${error?.message || 'Verifique a conexão.'}`);
                 setIsProcessing(false);
                 return;
             }
