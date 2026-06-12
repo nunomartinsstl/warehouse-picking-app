@@ -1,4 +1,5 @@
 import { WarehouseLayout, LayoutNode, Unit } from '../types';
+import { DEFAULT_LAYOUT_COORDS } from './defaults';
 
 export const generateLayoutCoords = (layout: WarehouseLayout): Map<string, LayoutNode> => {
     const coords = new Map<string, LayoutNode>();
@@ -71,6 +72,11 @@ export const generateLayoutCoords = (layout: WarehouseLayout): Map<string, Layou
                 }
             }
         }
+    });
+
+    // OVERRIDE WITH EXPLICIT EXPORTED DATA
+    DEFAULT_LAYOUT_COORDS.forEach(coord => {
+        coords.set(coord.bin, coord);
     });
 
     return coords;
