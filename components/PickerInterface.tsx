@@ -172,7 +172,6 @@ export const PickerInterface: React.FC<{
                 setVisibleFloor(session.visibleFloor);
                 setCurrentSessionId(session.currentSessionId);
                 setSelectedOrderId(session.selectedOrderId);
-                setIsSetupOpen(false); 
             }
         } catch (e) {
             console.error("Erro ao restaurar sessão", e);
@@ -834,7 +833,7 @@ export const PickerInterface: React.FC<{
         <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-start z-10 pointer-events-none">
              <div className="pointer-events-auto flex flex-col gap-3 relative z-20">
                  {companyLogo && (
-                     <div className="bg-white/90 p-2 rounded-lg shadow-lg border border-gray-200 backdrop-blur-sm self-start">
+                     <div className="bg-white/90 p-2 rounded-none shadow-sm border border-gray-200 backdrop-blur-sm self-start">
                         <img src={companyLogo} alt="Logo" className="h-8 w-auto object-contain" />
                      </div>
                  )}
@@ -850,14 +849,14 @@ export const PickerInterface: React.FC<{
                                     setIsTransferMode(false); 
                                 }
                             }} 
-                            className="bg-white dark:bg-gray-800 p-2 rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 shadow-lg text-[#4fc3f7] transition-colors"
+                            className="bg-white dark:bg-gray-800 p-2 rounded-none border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 shadow-sm text-[#4fc3f7] transition-colors"
                         >
                             <Home size={24} />
                         </button>
                     )}
                     {!isSetupOpen && !isTransferMode && (
                         <>
-                            <button onClick={loadCloudData} className="bg-white dark:bg-gray-800 p-2 rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 shadow-lg text-gray-700 dark:text-white transition-colors">
+                            <button onClick={loadCloudData} className="bg-white dark:bg-gray-800 p-2 rounded-none border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 shadow-sm text-gray-700 dark:text-white transition-colors">
                                 <RefreshCw size={24} className={isRefreshing ? "animate-spin" : ""} />
                             </button>
                         </>
@@ -866,7 +865,7 @@ export const PickerInterface: React.FC<{
              </div>
              
              {!isSetupOpen && !isTransferMode && (
-                <div className="bg-white/80 dark:bg-black/60 backdrop-blur px-4 py-2 rounded border border-gray-200 dark:border-white/10 shadow-lg pointer-events-auto max-w-xs truncate transition-colors">
+                <div className="bg-white/80 dark:bg-black/60 backdrop-blur px-4 py-2 rounded-none border border-gray-200 dark:border-white/10 shadow-sm pointer-events-auto max-w-xs truncate transition-colors">
                     <div className="text-xs text-gray-500 dark:text-gray-400 uppercase font-bold text-center">Pedido Atual</div>
                     <h2 className="font-bold text-lg text-center text-[#ffeb3b]">{currentOrderName || "..."}</h2>
                 </div>
@@ -879,13 +878,13 @@ export const PickerInterface: React.FC<{
                  {/* Back Button */}
                  <button 
                      onClick={onExit}
-                     className="absolute top-4 left-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur p-3 rounded-full shadow-lg border border-gray-200 dark:border-gray-700 pointer-events-auto text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                     className="absolute top-4 left-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur p-3 rounded-none shadow-sm border border-gray-200 dark:border-gray-700 pointer-events-auto text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
                  >
                      <ArrowLeft size={20} />
                  </button>
 
                  {/* Top Info Bar */}
-                 <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-gray-900/90 backdrop-blur px-6 py-2 rounded-full shadow-lg border border-purple-500/30 pointer-events-auto">
+                 <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-gray-900/90 backdrop-blur px-6 py-2 rounded-none shadow-sm border border-purple-500/30 pointer-events-auto">
                      <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold">
                          <ArrowLeftRight size={20} />
                          <span>TRANSFERÊNCIAS</span>
@@ -893,7 +892,7 @@ export const PickerInterface: React.FC<{
                  </div>
 
                  {/* Main Content Area */}
-                 <div className="bg-white dark:bg-gray-900 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.2)] pointer-events-auto border-t border-gray-200 dark:border-gray-700 max-h-[85vh] overflow-y-auto transition-colors">
+                 <div className="bg-white dark:bg-gray-900 rounded-none shadow-[0_-10px_40px_rgba(0,0,0,0.2)] pointer-events-auto border-t border-gray-200 dark:border-gray-700 max-h-[85vh] overflow-y-auto transition-colors">
                      
                      {/* Step 1 & 4: Location Selection (Origin or Dest) */}
                      {(transferStep === 'origin' || transferStep === 'dest') && (
@@ -912,7 +911,7 @@ export const PickerInterface: React.FC<{
                                 <div className="flex flex-col items-center justify-center py-6 gap-3">
                                     <button 
                                         onClick={() => setTransferScannerOpen(true)}
-                                        className="bg-purple-100 dark:bg-purple-900/20 p-5 rounded-full animate-pulse shadow-[0_0_20px_rgba(168,85,247,0.5)] hover:shadow-[0_0_40px_rgba(168,85,247,0.8)] transition-all duration-300 group cursor-pointer"
+                                        className="bg-purple-100 dark:bg-purple-900/20 p-5 rounded-none animate-pulse shadow-[0_0_20px_rgba(168,85,247,0.5)] hover:shadow-[0_0_40px_rgba(168,85,247,0.8)] transition-all duration-300 group cursor-pointer"
                                     >
                                         <QrCode size={56} className="text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform" />
                                     </button>
@@ -921,11 +920,11 @@ export const PickerInterface: React.FC<{
                                     </p>
                                 </div>
                             ) : transferScannerOpen ? (
-                                 <div className="rounded-2xl overflow-hidden border-2 border-purple-500 relative bg-black aspect-square max-h-[50vh] mx-auto w-full">
+                                 <div className="rounded-none overflow-hidden border border-purple-500 relative bg-black aspect-square max-h-[50vh] mx-auto w-full">
                                      <div id="transfer-qr-reader" className="w-full h-full"></div>
                                      <button 
                                          onClick={() => setTransferScannerOpen(false)}
-                                         className="absolute top-4 right-4 bg-white/20 backdrop-blur p-2 rounded-full text-white"
+                                         className="absolute top-4 right-4 bg-white/20 backdrop-blur p-2 rounded-none text-white"
                                      >
                                          <X size={24} />
                                      </button>
@@ -950,7 +949,7 @@ export const PickerInterface: React.FC<{
                                          />
                                          <button 
                                             onClick={() => setIsZoomedIn(!isZoomedIn)}
-                                            className="absolute -right-2 top-1/2 -translate-y-1/2 bg-white dark:bg-gray-800 p-2 rounded-full shadow-md border border-gray-200 dark:border-gray-700 text-purple-600 hover:bg-purple-50 z-10"
+                                            className="absolute -right-2 top-1/2 -translate-y-1/2 bg-white dark:bg-gray-800 p-2 rounded-none shadow-sm border border-gray-200 dark:border-gray-700 text-purple-600 hover:bg-purple-50 z-10"
                                             title={isZoomedIn ? "Zoom Out" : "Zoom In"}
                                          >
                                             {isZoomedIn ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -970,7 +969,7 @@ export const PickerInterface: React.FC<{
                                              setTempBinCode('');
                                              setHighlightedBin(null);
                                          }}
-                                         className="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-bold shadow-lg shadow-purple-900/20 transition-all mt-2"
+                                         className="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-none font-bold shadow-sm shadow-purple-900/20 transition-all mt-2"
                                      >
                                          Confirmar Posição
                                      </button>
@@ -980,7 +979,7 @@ export const PickerInterface: React.FC<{
                                              setTempBinCode('');
                                              setTransferScannerOpen(true);
                                          }}
-                                         className="w-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 py-3 rounded-xl font-bold transition-all mt-2 flex items-center justify-center gap-2"
+                                         className="w-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 py-3 rounded-none font-bold transition-all mt-2 flex items-center justify-center gap-2"
                                      >
                                          <QrCode size={20} />
                                          Ler Novamente
@@ -994,13 +993,13 @@ export const PickerInterface: React.FC<{
                      {transferStep === 'material' && (
                          <div className="p-6 flex flex-col gap-6">
                              <div className="flex items-center gap-3">
-                                 <button onClick={() => setTransferStep('origin')} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+                                 <button onClick={() => setTransferStep('origin')} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-none">
                                      <ArrowLeft size={20} />
                                  </button>
                                  <h3 className="text-xl font-bold text-gray-800 dark:text-white">Selecionar Material</h3>
                              </div>
 
-                             <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                             <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-none border border-gray-200 dark:border-gray-700">
                                  <div className="text-xs text-gray-500 uppercase mb-1">Origem</div>
                                  <div className="font-mono font-bold text-lg">{transferData.originBin}</div>
                              </div>
@@ -1019,13 +1018,13 @@ export const PickerInterface: React.FC<{
                                                  setTransferData(prev => ({ ...prev, material: item.material }));
                                                  setTransferStep('qty');
                                              }}
-                                             className="w-full text-left bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-purple-500 dark:hover:border-purple-500 shadow-sm transition-all group"
+                                             className="w-full text-left bg-white dark:bg-gray-800 p-4 rounded-none border border-gray-200 dark:border-gray-700 hover:border-purple-500 dark:hover:border-purple-500 shadow-sm transition-all group"
                                          >
                                              <div className="flex justify-between items-start mb-1">
                                                  <span className="font-bold text-lg text-gray-800 dark:text-white group-hover:text-purple-500 transition-colors">
                                                      {item.material}
                                                  </span>
-                                                 <span className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs px-2 py-1 rounded-full font-bold">
+                                                 <span className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs px-2 py-1 rounded-none font-bold">
                                                      Qtd: {item.qtyAvailable}
                                                  </span>
                                              </div>
@@ -1043,13 +1042,13 @@ export const PickerInterface: React.FC<{
                      {transferStep === 'qty' && (
                          <div className="p-6 flex flex-col gap-6">
                              <div className="flex items-center gap-3">
-                                 <button onClick={() => setTransferStep('material')} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+                                 <button onClick={() => setTransferStep('material')} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-none">
                                      <ArrowLeft size={20} />
                                  </button>
                                  <h3 className="text-xl font-bold text-gray-800 dark:text-white">Quantidade</h3>
                              </div>
 
-                             <div className="bg-purple-50 dark:bg-purple-900/10 p-4 rounded-xl border border-purple-100 dark:border-purple-900/30">
+                             <div className="bg-purple-50 dark:bg-purple-900/10 p-4 rounded-none border border-purple-100 dark:border-purple-900/30">
                                  <div className="text-sm text-purple-800 dark:text-purple-300 font-bold mb-1">{transferData.material}</div>
                                  <div className="text-xs text-purple-600 dark:text-purple-400">
                                      Disponível: {stock.find(s => s.material === transferData.material && s.bin === transferData.originBin)?.qtyAvailable || 0}
@@ -1060,7 +1059,7 @@ export const PickerInterface: React.FC<{
                                  <label className="text-sm font-bold text-gray-600 dark:text-gray-400">Quanto quer transferir?</label>
                                  <input 
                                      type="number" 
-                                     className="w-full text-4xl font-bold text-center p-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 focus:border-purple-500 focus:ring-0 bg-transparent text-gray-900 dark:text-white"
+                                     className="w-full text-4xl font-bold text-center p-4 rounded-none border border-gray-300 dark:border-gray-600 focus:border-purple-500 focus:ring-0 bg-transparent text-gray-900 dark:text-white"
                                      placeholder="0"
                                      autoFocus
                                      onChange={(e) => {
@@ -1083,7 +1082,7 @@ export const PickerInterface: React.FC<{
                                      }
                                  }}
                                  disabled={!transferData.qty || transferData.qty <= 0}
-                                 className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-4 rounded-xl font-bold shadow-lg shadow-purple-900/20 transition-all mt-4"
+                                 className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-4 rounded-none font-bold shadow-sm shadow-purple-900/20 transition-all mt-4"
                              >
                                  Continuar
                              </button>
@@ -1094,15 +1093,15 @@ export const PickerInterface: React.FC<{
                      {transferStep === 'confirm' && (
                          <div className="p-6 flex flex-col gap-6">
                              <div className="flex items-center gap-3">
-                                 <button onClick={() => setTransferStep('dest')} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+                                 <button onClick={() => setTransferStep('dest')} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-none">
                                      <ArrowLeft size={20} />
                                  </button>
                                  <h3 className="text-xl font-bold text-gray-800 dark:text-white">Confirmar Transferência</h3>
                              </div>
 
-                             <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 space-y-6">
+                             <div className="bg-gray-50 dark:bg-gray-800 rounded-none p-6 border border-gray-200 dark:border-gray-700 space-y-6">
                                  <div className="flex items-center gap-4">
-                                     <div className="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                     <div className="w-12 h-12 rounded-none bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
                                          <Package size={24} />
                                      </div>
                                      <div>
@@ -1116,7 +1115,7 @@ export const PickerInterface: React.FC<{
                                      
                                      <div className="space-y-6 w-full">
                                          <div className="flex items-center gap-4">
-                                             <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400 z-10 ring-4 ring-white dark:ring-gray-800">
+                                             <div className="w-12 h-12 rounded-none bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400 z-10 ring-4 ring-white dark:ring-gray-800">
                                                  <ArrowLeft size={20} />
                                              </div>
                                              <div>
@@ -1126,7 +1125,7 @@ export const PickerInterface: React.FC<{
                                          </div>
 
                                          <div className="flex items-center gap-4">
-                                             <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400 z-10 ring-4 ring-white dark:ring-gray-800">
+                                             <div className="w-12 h-12 rounded-none bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400 z-10 ring-4 ring-white dark:ring-gray-800">
                                                  <ArrowRight size={20} />
                                              </div>
                                              <div>
@@ -1137,7 +1136,7 @@ export const PickerInterface: React.FC<{
                                      </div>
                                  </div>
 
-                                 <div className="bg-white dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                                 <div className="bg-white dark:bg-gray-900 p-4 rounded-none border border-gray-200 dark:border-gray-700 flex justify-between items-center">
                                      <span className="font-bold text-gray-600 dark:text-gray-400">Quantidade</span>
                                      <span className="font-bold text-2xl text-purple-600 dark:text-purple-400">{transferData.qty}</span>
                                  </div>
@@ -1173,7 +1172,7 @@ export const PickerInterface: React.FC<{
                                      }
                                  }}
                                  disabled={isProcessing}
-                                 className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl font-bold shadow-lg shadow-green-900/20 transition-all flex items-center justify-center gap-2"
+                                 className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-none font-bold shadow-sm shadow-green-900/20 transition-all flex items-center justify-center gap-2"
                              >
                                  {isProcessing ? <Loader2 className="animate-spin" /> : <CheckCircle />}
                                  Confirmar Transferência
@@ -1186,7 +1185,7 @@ export const PickerInterface: React.FC<{
 
         {currentTask && !isSetupOpen && !showFinishModal && !isTransferMode && (
             <div className="absolute bottom-0 left-0 right-0 p-6 z-10 pointer-events-none flex justify-center">
-                 <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border border-gray-200 dark:border-gray-700 rounded-2xl p-6 max-w-2xl w-full pointer-events-auto shadow-2xl relative transition-colors duration-300">
+                 <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border border-gray-200 dark:border-gray-700 rounded-none p-6 max-w-2xl w-full pointer-events-auto shadow-sm relative transition-colors duration-300">
                       
                       <div className="absolute -top-16 right-0 flex gap-2 pointer-events-auto">
                           <button
@@ -1203,7 +1202,7 @@ export const PickerInterface: React.FC<{
                                   });
                               }}
                               disabled={!hasPickedItems}
-                              className={`p-3 rounded-full shadow-lg border flex items-center justify-center transition-all w-12 h-12 ${
+                              className={`p-3 rounded-none shadow-sm border flex items-center justify-center transition-all w-12 h-12 ${
                                 hasPickedItems 
                                     ? 'bg-[#00e676]/20 border-[#00e676] hover:bg-[#00e676]/30 text-[#00e676]' 
                                     : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 opacity-50 cursor-not-allowed text-gray-400 dark:text-gray-500'
@@ -1215,7 +1214,7 @@ export const PickerInterface: React.FC<{
 
                           <button
                               onClick={() => setIsZoomedIn(!isZoomedIn)}
-                              className={`p-3 rounded-full shadow-lg border flex items-center justify-center transition-all w-12 h-12 ${isZoomedIn ? 'bg-[#4fc3f7]/20 border-[#4fc3f7] ring-2 ring-[#4fc3f7]/30' : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-600'}`}
+                              className={`p-3 rounded-none shadow-sm border flex items-center justify-center transition-all w-12 h-12 ${isZoomedIn ? 'bg-[#4fc3f7]/20 border-[#4fc3f7] ring-2 ring-[#4fc3f7]/30' : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-600'}`}
                               title="Zoom"
                           >
                               {isZoomedIn ? (
@@ -1227,7 +1226,7 @@ export const PickerInterface: React.FC<{
 
                           <button
                               onClick={() => setIsHighlightActive(!isHighlightActive)}
-                              className={`p-3 rounded-full shadow-lg border flex items-center justify-center transition-all w-12 h-12 ${isHighlightActive ? 'bg-yellow-500/20 border-yellow-400 ring-2 ring-yellow-400/50' : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-600'}`}
+                              className={`p-3 rounded-none shadow-sm border flex items-center justify-center transition-all w-12 h-12 ${isHighlightActive ? 'bg-yellow-500/20 border-yellow-400 ring-2 ring-yellow-400/50' : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-600'}`}
                               title="Destacar"
                           >
                               <Zap size={20} className={isHighlightActive ? "text-yellow-400 fill-yellow-400" : "text-gray-400"} />
@@ -1235,7 +1234,7 @@ export const PickerInterface: React.FC<{
 
                           <button
                               onClick={() => setShowSearchModal(true)}
-                              className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 p-3 rounded-full shadow-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center w-12 h-12 transition-colors"
+                              className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 p-3 rounded-none shadow-sm border border-gray-200 dark:border-gray-600 flex items-center justify-center w-12 h-12 transition-colors"
                               title="Pesquisar"
                           >
                               <Search size={20} className="text-[#4fc3f7]" />
@@ -1243,7 +1242,7 @@ export const PickerInterface: React.FC<{
 
                           <button 
                               onClick={() => { setShowTaskList(true); setListViewMode('detailed'); }}
-                              className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 p-3 rounded-full shadow-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center w-12 h-12 transition-colors"
+                              className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 p-3 rounded-none shadow-sm border border-gray-200 dark:border-gray-600 flex items-center justify-center w-12 h-12 transition-colors"
                               title="Lista"
                           >
                               <List size={20} className="text-[#4fc3f7]" />
@@ -1254,8 +1253,8 @@ export const PickerInterface: React.FC<{
                           <div>
                               <div className="text-gray-500 dark:text-gray-400 text-sm uppercase font-bold tracking-wider flex items-center gap-2">
                                   Passo {currentTask.sequence} de {pickingTasks.length}
-                                  {currentTask.isPartial && <span className="bg-orange-100 text-orange-600 px-2 py-0.5 rounded text-[10px] border border-orange-200">PARCIAL</span>}
-                                  {currentTask.isSplit && <span className="bg-purple-100 text-purple-600 px-2 py-0.5 rounded text-[10px] border border-purple-200">MULTIPLOS LOCAIS</span>}
+                                  {currentTask.isPartial && <span className="bg-orange-100 text-orange-600 px-2 py-0.5 rounded-none text-[10px] border border-orange-200">PARCIAL</span>}
+                                  {currentTask.isSplit && <span className="bg-purple-100 text-purple-600 px-2 py-0.5 rounded-none text-[10px] border border-purple-200">MULTIPLOS LOCAIS</span>}
                               </div>
                               <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{currentTask.material}</h1>
                               {(() => {
@@ -1279,7 +1278,7 @@ export const PickerInterface: React.FC<{
                       <div className="flex flex-col gap-3">
                           <button 
                              onClick={() => { setScanMode('recommended'); setIsScannerOpen(true); }}
-                             className="w-full bg-[#0277bd] hover:bg-[#0288d1] py-4 rounded-xl font-bold flex justify-center items-center gap-2 shadow-lg shadow-blue-900/20 dark:shadow-blue-900/50 transition-colors text-lg text-white"
+                             className="w-full bg-[#0277bd] hover:bg-[#0288d1] py-4 rounded-none font-bold flex justify-center items-center gap-2 shadow-sm shadow-blue-900/20 dark:shadow-blue-900/50 transition-colors text-lg text-white"
                           >
                               <QrCode /> Scan Posição Recomendada
                           </button>
@@ -1287,14 +1286,14 @@ export const PickerInterface: React.FC<{
                           <div className="flex gap-3">
                               <button 
                                   onClick={() => { setScanMode('free'); setIsScannerOpen(true); }}
-                                  className="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 py-3 rounded-xl font-bold flex justify-center items-center gap-2 transition-colors text-gray-700 dark:text-gray-300 text-sm"
+                                  className="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600 py-3 rounded-none font-bold flex justify-center items-center gap-2 transition-colors text-gray-700 dark:text-gray-300 text-sm"
                               >
                                   <Box size={18} /> Outra Posição
                               </button>
                               
                               <button 
                                   onClick={() => setShowStockErrorModal(true)}
-                                  className="flex-1 bg-red-100 dark:bg-red-900/20 hover:bg-red-200 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 py-3 rounded-xl font-bold flex justify-center items-center gap-2 border border-red-200 dark:border-red-900/50 transition-colors text-sm"
+                                  className="flex-1 bg-red-100 dark:bg-red-900/20 hover:bg-red-200 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 py-3 rounded-none font-bold flex justify-center items-center gap-2 border border-red-200 dark:border-red-900/50 transition-colors text-sm"
                               >
                                   <AlertTriangle size={18} />
                                   Stock Errado
@@ -1308,10 +1307,10 @@ export const PickerInterface: React.FC<{
         {/* SETUP MODAL (Main Menu) */}
         {isSetupOpen && (
             <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-                 <div className="bg-white dark:bg-[#141923] border border-gray-200 dark:border-[#37474f] rounded-2xl w-full max-w-md p-6 shadow-2xl flex flex-col max-h-[90vh] relative transition-colors">
+                 <div className="bg-white dark:bg-[#141923] border border-gray-200 dark:border-[#37474f] rounded-none w-full max-w-md p-6 shadow-sm flex flex-col max-h-[90vh] relative transition-colors">
                      <button 
                         onClick={onExit}
-                        className="absolute top-4 left-4 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white p-2 bg-gray-100 dark:bg-[#263238] rounded-full transition-colors z-10 flex items-center gap-2"
+                        className="absolute top-4 left-4 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white p-2 bg-gray-100 dark:bg-[#263238] rounded-none transition-colors z-10 flex items-center gap-2"
                         title="Voltar ao Menu"
                      >
                          <ArrowLeft size={20} />
@@ -1320,7 +1319,7 @@ export const PickerInterface: React.FC<{
                      {pickingTasks.length > 0 && (
                          <button 
                             onClick={() => setIsSetupOpen(false)}
-                            className="absolute top-4 right-4 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white p-2 bg-gray-100 dark:bg-[#263238] rounded-full transition-colors z-10"
+                            className="absolute top-4 right-4 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white p-2 bg-gray-100 dark:bg-[#263238] rounded-none transition-colors z-10"
                          >
                              <X size={24} />
                          </button>
@@ -1333,7 +1332,7 @@ export const PickerInterface: React.FC<{
                              <button 
                                 onClick={loadCloudData} 
                                 disabled={isRefreshing}
-                                className="p-1.5 bg-gray-100 dark:bg-[#1e2736] hover:bg-gray-200 dark:hover:bg-[#263238] border border-gray-200 dark:border-[#37474f] rounded-md text-[#4fc3f7] transition-colors disabled:opacity-50"
+                                className="p-1.5 bg-gray-100 dark:bg-[#1e2736] hover:bg-gray-200 dark:hover:bg-[#263238] border border-gray-200 dark:border-[#37474f] rounded-none text-[#4fc3f7] transition-colors disabled:opacity-50"
                                 title="Atualizar Pedidos"
                              >
                                  <RefreshCw size={14} className={isRefreshing ? "animate-spin" : ""} />
@@ -1341,7 +1340,7 @@ export const PickerInterface: React.FC<{
                          </div>
                          
                          <div className="space-y-4 flex-1 overflow-y-auto min-h-0">
-                             <div className="bg-gray-50 dark:bg-[#1e2736] border border-gray-200 dark:border-[#37474f] rounded-lg overflow-hidden flex flex-col h-full max-h-[350px]">
+                             <div className="bg-gray-50 dark:bg-[#1e2736] border border-gray-200 dark:border-[#37474f] rounded-none overflow-hidden flex flex-col h-full max-h-[350px]">
                                 <div className="overflow-y-auto flex-1 p-2 space-y-2 custom-scrollbar">
                                     {sortedOrders.map(order => {
                                         const isActive = order.status === 'IN PROCESS';
@@ -1351,7 +1350,7 @@ export const PickerInterface: React.FC<{
                                             <div
                                                 key={order.id}
                                                 onClick={() => handleOrderSelect(order.id)}
-                                                className={`p-3 rounded-lg cursor-pointer transition-all border 
+                                                className={`p-3 rounded-none cursor-pointer transition-all border 
                                                     ${isSelected ? 'bg-[#0277bd]/10 border-[#0277bd] ring-1 ring-[#0277bd]' : 
                                                       isActive ? 'bg-yellow-500/10 dark:bg-yellow-500/5 border-yellow-500/30' : 
                                                       'bg-white dark:bg-[#141923] border-gray-200 dark:border-[#37474f] hover:bg-gray-100 dark:hover:bg-[#263238]'}
@@ -1361,14 +1360,14 @@ export const PickerInterface: React.FC<{
                                                     <span className={`font-bold ${isSelected ? 'text-blue-600 dark:text-white' : isActive ? 'text-yellow-600 dark:text-yellow-400' : 'text-gray-700 dark:text-gray-300'}`}>
                                                         {order.name}
                                                     </span>
-                                                    {isActive && <span className="text-[10px] bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 px-2 py-0.5 rounded border border-yellow-200 dark:border-yellow-500/30 font-bold">EM PROCESSO</span>}
+                                                    {isActive && <span className="text-[10px] bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 px-2 py-0.5 rounded-none border border-yellow-200 dark:border-yellow-500/30 font-bold">EM PROCESSO</span>}
                                                 </div>
                                                 <div className="flex justify-between items-center text-xs">
                                                     <div className="flex items-center gap-1 text-gray-500">
                                                         <Clock size={12} />
                                                         <span>{new Date(order.createdAt).toLocaleDateString()}</span>
                                                     </div>
-                                                    <span className="bg-gray-100 dark:bg-[#37474f] px-2 py-0.5 rounded text-gray-600 dark:text-gray-300">{order.items.length} itens</span>
+                                                    <span className="bg-gray-100 dark:bg-[#37474f] px-2 py-0.5 rounded-none text-gray-600 dark:text-gray-300">{order.items.length} itens</span>
                                                 </div>
 
                                                 {isSelected && (
@@ -1377,7 +1376,7 @@ export const PickerInterface: React.FC<{
                                                             <span className="flex items-center gap-1"><Calendar size={12}/> Data: {new Date(order.createdAt).toLocaleDateString()}</span>
                                                         </div>
                                                         
-                                                        <div className="bg-gray-100 dark:bg-[#0f131a] rounded p-2 max-h-32 overflow-y-auto custom-scrollbar border border-gray-200 dark:border-[#37474f]">
+                                                        <div className="bg-gray-100 dark:bg-[#0f131a] rounded-none p-2 max-h-32 overflow-y-auto custom-scrollbar border border-gray-200 dark:border-[#37474f]">
                                                             <table className="w-full text-xs text-left">
                                                                 <thead className="text-gray-500 sticky top-0 bg-gray-100 dark:bg-[#0f131a]">
                                                                     <tr>
@@ -1443,7 +1442,7 @@ export const PickerInterface: React.FC<{
                                             <button 
                                                 onClick={() => generateRoute()}
                                                 disabled={isProcessing}
-                                                className="w-full bg-[#0277bd] hover:bg-[#0288d1] text-white font-bold py-3 rounded-xl flex justify-center items-center gap-2 disabled:opacity-50"
+                                                className="w-full bg-[#0277bd] hover:bg-[#0288d1] text-white font-bold py-3 rounded-none flex justify-center items-center gap-2 disabled:opacity-50"
                                             >
                                                 <Play size={20} /> Retomar Picking
                                             </button>
@@ -1451,27 +1450,29 @@ export const PickerInterface: React.FC<{
                                                 <button 
                                                     onClick={() => handleRevertOrder(selectedOrderId)}
                                                     disabled={isProcessing}
-                                                    className="flex-1 bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 font-bold py-3 rounded-xl flex justify-center items-center gap-2 disabled:opacity-50 transition-colors"
+                                                    className="flex-1 bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 font-bold py-3 rounded-none flex justify-center items-center gap-2 disabled:opacity-50 transition-colors"
                                                 >
                                                     {isProcessing ? <Loader2 className="animate-spin" size={18} /> : <Trash2 size={18} />} Cancelar
                                                 </button>
                                                 <button 
                                                     onClick={() => handleForceFinish(selectedOrderId)}
                                                     disabled={isProcessing}
-                                                    className="flex-1 bg-green-100 dark:bg-green-900/30 hover:bg-green-200 dark:hover:bg-green-900/50 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-900/50 font-bold py-3 rounded-xl flex justify-center items-center gap-2 disabled:opacity-50 transition-colors"
+                                                    className="flex-1 bg-green-100 dark:bg-green-900/30 hover:bg-green-200 dark:hover:bg-green-900/50 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-900/50 font-bold py-3 rounded-none flex justify-center items-center gap-2 disabled:opacity-50 transition-colors"
                                                 >
                                                     {isProcessing ? <Loader2 className="animate-spin" size={18} /> : <Upload size={18} />} Finalizar
                                                 </button>
                                             </div>
                                         </div>
                                     ) : (
-                                        <button 
-                                            onClick={() => generateRoute()}
-                                            disabled={stock.length === 0}
-                                            className="w-full bg-[#00e676] hover:bg-[#00c853] disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold py-4 rounded-xl flex justify-center items-center gap-2 transition-all shadow-lg hover:shadow-green-500/20"
-                                        >
-                                            <Navigation /> Iniciar Picking
-                                        </button>
+                                        orders && orders.length > 0 && (
+                                            <button 
+                                                onClick={() => generateRoute()}
+                                                disabled={stock.length === 0}
+                                                className="w-full bg-[#00e676] hover:bg-[#00c853] disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold py-4 rounded-none flex justify-center items-center gap-2 transition-all shadow-sm hover:shadow-none"
+                                            >
+                                                <Navigation /> Iniciar Picking
+                                            </button>
+                                        )
                                     )}
                                  </>
                              )}
@@ -1481,7 +1482,7 @@ export const PickerInterface: React.FC<{
                      <div className="border-t border-gray-200 dark:border-[#37474f] mt-4 pt-4 flex flex-col gap-2">
                          <button 
                             onClick={() => setShowSearchModal(true)} 
-                            className="w-full bg-gray-100 dark:bg-[#1e2736] hover:bg-gray-200 dark:hover:bg-[#263238] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#37474f] py-3 rounded-lg font-bold flex justify-center items-center gap-2 transition-colors text-sm"
+                            className="w-full bg-gray-100 dark:bg-[#1e2736] hover:bg-gray-200 dark:hover:bg-[#263238] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#37474f] py-3 rounded-none font-bold flex justify-center items-center gap-2 transition-colors text-sm"
                          >
                              <Search size={18} /> Pesquisar Stock
                          </button>
@@ -1489,7 +1490,7 @@ export const PickerInterface: React.FC<{
                          {user && (user.role === 'ADMIN' || user.role === 'LOGISTICA' || user.role === 'LOGÍSTICA') && (
                             <button 
                                 onClick={() => fileInputRef.current?.click()} 
-                                className="w-full bg-gray-100 dark:bg-[#1e2736] hover:bg-gray-200 dark:hover:bg-[#263238] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#37474f] py-3 rounded-lg font-bold flex justify-center items-center gap-2 transition-colors text-sm"
+                                className="w-full bg-gray-100 dark:bg-[#1e2736] hover:bg-gray-200 dark:hover:bg-[#263238] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#37474f] py-3 rounded-none font-bold flex justify-center items-center gap-2 transition-colors text-sm"
                             >
                                 <Settings size={18} /> Atualizar Layout
                             </button>
@@ -1504,7 +1505,7 @@ export const PickerInterface: React.FC<{
 
                          <button 
                             onClick={onSwitchToManager} 
-                            className="w-full bg-[#0277bd]/10 hover:bg-[#0277bd]/20 text-[#4fc3f7] border border-[#0277bd]/30 py-3 rounded-lg font-bold flex justify-center items-center gap-2 transition-colors text-sm"
+                            className="w-full bg-[#0277bd]/10 hover:bg-[#0277bd]/20 text-[#4fc3f7] border border-[#0277bd]/30 py-3 rounded-none font-bold flex justify-center items-center gap-2 transition-colors text-sm"
                          >
                              <History size={18} /> Histórico de Pedidos
                          </button>
@@ -1515,8 +1516,8 @@ export const PickerInterface: React.FC<{
 
         {showSearchModal && (
             <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-start p-4 pt-10">
-                <div className="w-full max-w-md bg-white dark:bg-[#141923] border border-gray-200 dark:border-[#37474f] rounded-2xl flex flex-col shadow-2xl h-[70vh] transition-colors">
-                    <div className="p-4 border-b border-gray-200 dark:border-[#37474f] flex justify-between items-center bg-gray-50 dark:bg-[#1e2736] rounded-t-2xl">
+                <div className="w-full max-w-md bg-white dark:bg-[#141923] border border-gray-200 dark:border-[#37474f] rounded-none flex flex-col shadow-sm h-[70vh] transition-colors">
+                    <div className="p-4 border-b border-gray-200 dark:border-[#37474f] flex justify-between items-center bg-gray-50 dark:bg-[#1e2736] rounded-none">
                         <h2 className="font-bold flex items-center gap-2 text-gray-900 dark:text-white"><Search className="text-[#4fc3f7]" /> Pesquisar</h2>
                         <button onClick={() => { setShowSearchModal(false); setSearchQuery(''); setSearchResults([]); setIsSearchScannerOpen(false); setIsExactSearch(false); }} className="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
                             <X size={24} />
@@ -1529,12 +1530,12 @@ export const PickerInterface: React.FC<{
                             placeholder="Material, Descrição ou Lote..."
                             value={searchQuery}
                             onChange={(e) => { setSearchQuery(e.target.value); setIsExactSearch(false); }}
-                            className="flex-1 bg-gray-100 dark:bg-[#0f131a] border border-gray-300 dark:border-[#37474f] p-3 rounded-lg text-gray-900 dark:text-white focus:border-[#4fc3f7] focus:outline-none transition-colors"
+                            className="flex-1 bg-gray-100 dark:bg-[#0f131a] border border-gray-300 dark:border-[#37474f] p-3 rounded-none text-gray-900 dark:text-white focus:border-[#4fc3f7] focus:outline-none transition-colors"
                             autoFocus
                         />
                         <button 
                             onClick={() => setIsSearchScannerOpen(!isSearchScannerOpen)}
-                            className={`p-3 rounded-lg border transition-colors ${isSearchScannerOpen ? 'bg-red-100 text-red-600 border-red-200' : 'bg-gray-100 dark:bg-[#0f131a] text-gray-700 dark:text-gray-300 border-gray-300 dark:border-[#37474f]'}`}
+                            className={`p-3 rounded-none border transition-colors ${isSearchScannerOpen ? 'bg-red-100 text-red-600 border-red-200' : 'bg-gray-100 dark:bg-[#0f131a] text-gray-700 dark:text-gray-300 border-gray-300 dark:border-[#37474f]'}`}
                             title="Scan QR Code"
                         >
                             <QrCode size={20} />
@@ -1543,7 +1544,7 @@ export const PickerInterface: React.FC<{
 
                     {isSearchScannerOpen && (
                         <div className="p-4 bg-black">
-                            <div id="search-qr-reader" className="w-full overflow-hidden rounded-lg"></div>
+                            <div id="search-qr-reader" className="w-full overflow-hidden rounded-none"></div>
                             <p className="text-white text-center text-xs mt-2">Aponte para um código de barras ou QR Code</p>
                         </div>
                     )}
@@ -1588,17 +1589,17 @@ export const PickerInterface: React.FC<{
 
         {isScannerOpen && (
             <div className="absolute inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4">
-                <div className="w-full max-w-md bg-black rounded-xl overflow-hidden relative border border-gray-700 shadow-2xl">
+                <div className="w-full max-w-md bg-black rounded-none overflow-hidden relative border border-gray-700 shadow-sm">
                     <button 
                         onClick={() => setIsScannerOpen(false)} 
-                        className="absolute top-4 right-4 z-20 bg-gray-800/80 text-white p-2 rounded-full backdrop-blur-sm"
+                        className="absolute top-4 right-4 z-20 bg-gray-800/80 text-white p-2 rounded-none backdrop-blur-sm"
                     >
                         <X size={24} />
                     </button>
                     
                     <div id="qr-reader" className="w-full aspect-square bg-black overflow-hidden relative">
-                        <div className="absolute inset-0 border-2 border-[#4fc3f7]/30 pointer-events-none z-10 flex items-center justify-center">
-                            <div className="w-64 h-64 border-2 border-[#4fc3f7] rounded-lg opacity-50"></div>
+                        <div className="absolute inset-0 border border-[#4fc3f7]/30 pointer-events-none z-10 flex items-center justify-center">
+                            <div className="w-64 h-64 border border-[#4fc3f7] rounded-none opacity-50"></div>
                         </div>
                     </div>
 
@@ -1614,7 +1615,7 @@ export const PickerInterface: React.FC<{
 
         {confirmModal.isOpen && (
             <div className="absolute inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-                 <div className={`bg-white dark:bg-[#141923] border-2 rounded-2xl w-full max-w-sm p-6 shadow-2xl transition-colors ${
+                 <div className={`bg-white dark:bg-[#141923] border rounded-none w-full max-w-sm p-6 shadow-sm transition-colors ${
                      confirmModal.type === 'danger' ? 'border-red-500/50' : 
                      confirmModal.type === 'success' ? 'border-[#00e676]/50' : 'border-[#4fc3f7]/50'
                  }`}>
@@ -1628,13 +1629,13 @@ export const PickerInterface: React.FC<{
                      <div className="flex gap-3">
                          <button 
                             onClick={() => setConfirmModal(prev => ({ ...prev, isOpen: false }))} 
-                            className="flex-1 bg-gray-200 dark:bg-gray-700 py-3 rounded-lg font-bold hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white transition-colors"
+                            className="flex-1 bg-gray-200 dark:bg-gray-700 py-3 rounded-none font-bold hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white transition-colors"
                          >
                              Não
                          </button>
                          <button 
                             onClick={confirmModal.onConfirm} 
-                            className={`flex-1 py-3 rounded-lg font-bold text-white dark:text-black ${
+                            className={`flex-1 py-3 rounded-none font-bold text-white dark:text-black ${
                                 confirmModal.type === 'danger' ? 'bg-red-500 hover:bg-red-400' : 
                                 confirmModal.type === 'success' ? 'bg-[#00e676] hover:bg-[#00c853]' : 
                                 'bg-[#4fc3f7] hover:bg-[#29b6f6]'
@@ -1649,7 +1650,7 @@ export const PickerInterface: React.FC<{
 
         {showStockErrorModal && (
             <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-                <div className="bg-white dark:bg-[#141923] border border-red-200 dark:border-red-900/50 rounded-2xl w-full max-w-sm p-6 shadow-2xl transition-colors">
+                <div className="bg-white dark:bg-[#141923] border border-red-200 dark:border-red-900/50 rounded-none w-full max-w-sm p-6 shadow-sm transition-colors">
                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-red-600 dark:text-red-400">
                         <AlertTriangle /> Stock Errado
                     </h3>
@@ -1664,7 +1665,7 @@ export const PickerInterface: React.FC<{
                                 setScanMode('free'); // Allow scanning any bin
                                 setIsScannerOpen(true);
                             }}
-                            className="w-full bg-[#0277bd] hover:bg-[#0288d1] text-white py-3 rounded-lg font-bold flex justify-center items-center gap-2 transition-colors"
+                            className="w-full bg-[#0277bd] hover:bg-[#0288d1] text-white py-3 rounded-none font-bold flex justify-center items-center gap-2 transition-colors"
                         >
                             <QrCode size={18} /> Scan Outra Posição
                         </button>
@@ -1699,14 +1700,14 @@ export const PickerInterface: React.FC<{
                                     }
                                 }
                             }}
-                            className="w-full bg-red-100 dark:bg-red-900/20 hover:bg-red-200 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 py-3 rounded-lg font-bold flex justify-center items-center gap-2 transition-colors"
+                            className="w-full bg-red-100 dark:bg-red-900/20 hover:bg-red-200 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 py-3 rounded-none font-bold flex justify-center items-center gap-2 transition-colors"
                         >
                             <EyeOff size={18} /> Ignorar Posição
                         </button>
 
                         <button 
                             onClick={() => setShowStockErrorModal(false)}
-                            className="w-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 py-3 rounded-lg font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors mt-2"
+                            className="w-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 py-3 rounded-none font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors mt-2"
                         >
                             Cancelar
                         </button>
@@ -1717,13 +1718,13 @@ export const PickerInterface: React.FC<{
 
         {showQtyModal && (
             <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-                 <div className="bg-white dark:bg-[#141923] border border-gray-200 dark:border-[#37474f] rounded-2xl w-full max-w-sm p-6 shadow-2xl transition-colors">
+                 <div className="bg-white dark:bg-[#141923] border border-gray-200 dark:border-[#37474f] rounded-none w-full max-w-sm p-6 shadow-sm transition-colors">
                      <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
                          <CheckCircle className="text-[#00e676]" /> Confirmar Qtd
                      </h3>
                      
                      {qtyMessage && (
-                         <div className={`mb-4 p-3 rounded text-sm flex items-start gap-2 ${
+                         <div className={`mb-4 p-3 rounded-none text-sm flex items-start gap-2 ${
                              qtyMessageType === 'error' ? 'bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/50' :
                              qtyMessageType === 'warning' ? 'bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-500/50' :
                              qtyMessageType === 'success' ? 'bg-green-100 dark:bg-green-500/20 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-500/50' :
@@ -1748,7 +1749,7 @@ export const PickerInterface: React.FC<{
                                 }
                             }}
                             max={qtyMax}
-                            className="w-full bg-gray-100 dark:bg-[#0f131a] border border-gray-300 dark:border-[#37474f] rounded-lg p-4 text-3xl font-bold text-center text-gray-900 dark:text-white focus:border-[#00e676] focus:outline-none mb-2 transition-colors"
+                            className="w-full bg-gray-100 dark:bg-[#0f131a] border border-gray-300 dark:border-[#37474f] rounded-none p-4 text-3xl font-bold text-center text-gray-900 dark:text-white focus:border-[#00e676] focus:outline-none mb-2 transition-colors"
                          />
                          
                          {tempTaskRef.current && (
@@ -1768,8 +1769,8 @@ export const PickerInterface: React.FC<{
                      </div>
 
                      <div className="flex gap-3">
-                         <button onClick={() => setShowQtyModal(false)} className="flex-1 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-3 rounded-lg font-bold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">Cancelar</button>
-                         <button onClick={onQtyConfirm} className="flex-1 bg-[#00e676] text-black py-3 rounded-lg font-bold hover:bg-[#00c853]">Confirmar</button>
+                         <button onClick={() => setShowQtyModal(false)} className="flex-1 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-3 rounded-none font-bold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">Cancelar</button>
+                         <button onClick={onQtyConfirm} className="flex-1 bg-[#00e676] text-black py-3 rounded-none font-bold hover:bg-[#00c853]">Confirmar</button>
                      </div>
                  </div>
             </div>
@@ -1777,8 +1778,8 @@ export const PickerInterface: React.FC<{
 
         {showFinishModal && (
             <div className="absolute inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
-                 <div className="bg-white dark:bg-[#141923] border border-[#00e676] rounded-2xl w-full max-w-sm p-8 shadow-2xl flex flex-col items-center text-center transition-colors">
-                     <div className="bg-[#00e676]/20 p-4 rounded-full mb-4">
+                 <div className="bg-white dark:bg-[#141923] border border-[#00e676] rounded-none w-full max-w-sm p-8 shadow-sm flex flex-col items-center text-center transition-colors">
+                     <div className="bg-[#00e676]/20 p-4 rounded-none mb-4">
                          <CheckCircle size={48} className="text-[#00e676]" />
                      </div>
                      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Picking Concluído</h2>
@@ -1799,7 +1800,7 @@ export const PickerInterface: React.FC<{
                                 });
                             }}
                             disabled={isProcessing}
-                            className="w-full bg-[#00e676] hover:bg-[#00c853] text-black font-bold py-4 rounded-xl flex justify-center items-center gap-2 disabled:opacity-50"
+                            className="w-full bg-[#00e676] hover:bg-[#00c853] text-black font-bold py-4 rounded-none flex justify-center items-center gap-2 disabled:opacity-50"
                          >
                              {isProcessing ? <Loader2 className="animate-spin" size={20} /> : <Upload size={20} />} 
                              {selectedOrderId === 'LOCAL_SESSION' ? 'Terminar (Local)' : 'Finalizar Encomenda'}
@@ -1808,7 +1809,7 @@ export const PickerInterface: React.FC<{
                          <button 
                             onClick={handleKeepLocally}
                             disabled={isProcessing}
-                            className="w-full bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-bold py-4 rounded-xl flex justify-center items-center gap-2 disabled:opacity-50 transition-colors"
+                            className="w-full bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-bold py-4 rounded-none flex justify-center items-center gap-2 disabled:opacity-50 transition-colors"
                          >
                              <Save size={20} /> Manter Localmente & Sair
                          </button>
@@ -1820,7 +1821,7 @@ export const PickerInterface: React.FC<{
         {/* Task List Modal */}
         {showTaskList && (
             <div className="absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex justify-end">
-                <div className="w-full max-w-md bg-white dark:bg-[#141923] h-full border-l border-gray-200 dark:border-[#37474f] flex flex-col shadow-2xl slide-in-right transition-colors">
+                <div className="w-full max-w-md bg-white dark:bg-[#141923] h-full border-l border-gray-200 dark:border-[#37474f] flex flex-col shadow-sm slide-in-right transition-colors">
                     <div className="p-6 border-b border-gray-200 dark:border-[#37474f] bg-gray-50 dark:bg-[#1e2736]">
                         <div className="flex justify-between items-center mb-4">
                             <h2 className="text-xl font-bold flex items-center gap-2 text-gray-900 dark:text-white"><List className="text-[#4fc3f7]" /> Lista de Picking</h2>
@@ -1829,16 +1830,16 @@ export const PickerInterface: React.FC<{
                             </button>
                         </div>
                         
-                        <div className="flex bg-gray-200 dark:bg-[#141923] p-1 rounded-lg border border-gray-300 dark:border-[#37474f]">
+                        <div className="flex bg-gray-200 dark:bg-[#141923] p-1 rounded-none border border-gray-300 dark:border-[#37474f]">
                             <button 
                                 onClick={() => setListViewMode('detailed')}
-                                className={`flex-1 py-2 text-sm font-bold rounded-md transition-colors flex justify-center items-center gap-2 ${listViewMode === 'detailed' ? 'bg-[#0277bd] text-white shadow' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
+                                className={`flex-1 py-2 text-sm font-bold rounded-none transition-colors flex justify-center items-center gap-2 ${listViewMode === 'detailed' ? 'bg-[#0277bd] text-white shadow' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
                             >
                                 <Layers size={16} /> Detalhe (Lotes)
                             </button>
                             <button 
                                 onClick={() => setListViewMode('summary')}
-                                className={`flex-1 py-2 text-sm font-bold rounded-md transition-colors flex justify-center items-center gap-2 ${listViewMode === 'summary' ? 'bg-[#0277bd] text-white shadow' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
+                                className={`flex-1 py-2 text-sm font-bold rounded-none transition-colors flex justify-center items-center gap-2 ${listViewMode === 'summary' ? 'bg-[#0277bd] text-white shadow' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
                             >
                                 <AlignJustify size={16} /> Resumo
                             </button>
@@ -1847,7 +1848,7 @@ export const PickerInterface: React.FC<{
 
                     <div className="flex-1 overflow-y-auto p-4 space-y-2">
                         {listViewMode === 'summary' ? (
-                            <div className="bg-gray-50 dark:bg-[#1e2736] rounded-lg border border-gray-200 dark:border-[#37474f] overflow-hidden">
+                            <div className="bg-gray-50 dark:bg-[#1e2736] rounded-none border border-gray-200 dark:border-[#37474f] overflow-hidden">
                                 <table className="w-full text-left text-sm">
                                     <thead className="bg-gray-100 dark:bg-[#263238] text-gray-500 dark:text-gray-400 font-bold text-xs uppercase">
                                         <tr>
@@ -1907,7 +1908,7 @@ export const PickerInterface: React.FC<{
                                                 setVisibleFloor(task.floorId);
                                                 setShowTaskList(false);
                                             }}
-                                            className={`p-4 rounded-lg border cursor-pointer transition-colors ${
+                                            className={`p-4 rounded-none border cursor-pointer transition-colors ${
                                                 isCurrent ? 'bg-[#0277bd]/10 dark:bg-[#0277bd]/20 border-[#0277bd] ring-1 ring-[#0277bd]' : 
                                                 isCompleted ? 'bg-green-50 dark:bg-[#00e676]/5 border-green-200 dark:border-[#00e676]/30 opacity-60' : 
                                                 'bg-white dark:bg-[#1e2736] border-gray-200 dark:border-[#37474f] hover:bg-gray-50 dark:hover:bg-[#263238]'
@@ -1929,7 +1930,7 @@ export const PickerInterface: React.FC<{
                                                     {task.isPartial && <span className="w-2 h-2 rounded-full bg-orange-500" title="Parcial"></span>}
                                                     {task.isSplit && <span className="w-2 h-2 rounded-full bg-purple-500" title="Split"></span>}
                                                     {isCompleted && <CheckCircle size={16} className="text-[#00e676]" />}
-                                                    {isCurrent && <span className="text-xs bg-[#0277bd] text-white px-2 py-0.5 rounded font-bold">ATUAL</span>}
+                                                    {isCurrent && <span className="text-xs bg-[#0277bd] text-white px-2 py-0.5 rounded-none font-bold">ATUAL</span>}
                                                 </div>
                                             </div>
                                             <div className="flex justify-between text-sm text-gray-500 dark:text-gray-400 font-mono">
@@ -1946,7 +1947,7 @@ export const PickerInterface: React.FC<{
                                             <EyeOff size={16} /> ITENS SEM LOCALIZAÇÃO ({skippedItems.length})
                                         </h3>
                                         {skippedItems.map((item, idx) => (
-                                            <div key={`skipped-${idx}`} className="p-3 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/30 rounded-lg mb-2 opacity-75">
+                                            <div key={`skipped-${idx}`} className="p-3 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/30 rounded-none mb-2 opacity-75">
                                                 <div className="font-bold text-gray-800 dark:text-gray-300">
                                                     {item.material}
                                                     {(() => {

@@ -161,32 +161,24 @@ const App: React.FC = () => {
           
           <button 
             onClick={() => handleCompanySelect("1", "SETLING AVAC")}
-            className="w-full bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-[#4fc3f7] p-6 rounded-xl shadow-lg flex items-center justify-between group transition-all"
+            className="w-full bg-gray-900 hover:bg-gray-800 border border-gray-700 hover:border-[#4fc3f7] p-4 flex items-center justify-between group transition-all"
           >
             <div className="flex items-center gap-4">
-              <div className="bg-[#4fc3f7]/10 p-3 rounded-lg w-14 h-14 flex items-center justify-center">
-                 <span className="text-[#4fc3f7] font-black text-2xl tracking-tighter">SA</span>
-              </div>
-              <div className="text-left">
-                  <div className="font-bold text-lg text-white">SETLING AVAC</div>
-              </div>
+              <span className="text-[#4fc3f7] font-bold text-lg">SA</span>
+              <div className="text-left font-bold text-sm tracking-wider text-white">SETLING AVAC</div>
             </div>
-            <ArrowRight className="text-[#4fc3f7] opacity-0 group-hover:opacity-100 transition-opacity" />
+            <ArrowRight className="text-[#4fc3f7] w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
           </button>
 
           <button 
             onClick={() => handleCompanySelect("2", "SETLING HOTELARIA")}
-            className="w-full bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-[#00e676] p-6 rounded-xl shadow-lg flex items-center justify-between group transition-all"
+            className="w-full bg-gray-900 hover:bg-gray-800 border border-gray-700 hover:border-[#00e676] p-4 flex items-center justify-between group transition-all"
           >
             <div className="flex items-center gap-4">
-               <div className="bg-[#00e676]/10 p-3 rounded-lg w-14 h-14 flex items-center justify-center">
-                 <span className="text-[#00e676] font-black text-2xl tracking-tighter">SH</span>
-               </div>
-              <div className="text-left">
-                  <div className="font-bold text-lg text-white">SETLING HOTELARIA</div>
-              </div>
+               <span className="text-[#00e676] font-bold text-lg">SH</span>
+               <div className="text-left font-bold text-sm tracking-wider text-white">SETLING HOTELARIA</div>
             </div>
-            <ArrowRight className="text-[#00e676] opacity-0 group-hover:opacity-100 transition-opacity" />
+            <ArrowRight className="text-[#00e676] w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
           </button>
         </div>
         
@@ -226,7 +218,7 @@ const App: React.FC = () => {
                         value={identifier}
                         onChange={(e) => setIdentifier(e.target.value)}
                         placeholder="Nome de utilizador ou Email"
-                        className="w-full bg-gray-800 border border-gray-700 rounded-xl pl-10 p-3 text-white placeholder-gray-600 focus:border-[#4fc3f7] focus:outline-none transition-colors"
+                        className="w-full bg-gray-900 border border-gray-700 pl-10 p-3 text-white placeholder-gray-600 focus:border-[#4fc3f7] focus:outline-none transition-colors"
                         autoFocus
                     />
                 </div>
@@ -241,7 +233,7 @@ const App: React.FC = () => {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••"
-                        className="w-full bg-gray-800 border border-gray-700 rounded-xl pl-10 pr-10 p-3 text-white placeholder-gray-600 focus:border-[#4fc3f7] focus:outline-none transition-colors"
+                        className="w-full bg-gray-900 border border-gray-700 pl-10 pr-10 p-3 text-white placeholder-gray-600 focus:border-[#4fc3f7] focus:outline-none transition-colors"
                     />
                     <button
                         type="button"
@@ -254,7 +246,7 @@ const App: React.FC = () => {
             </div>
             
             {error && (
-                <div className="bg-red-900/30 border border-red-800 text-red-400 text-center text-sm p-3 rounded-lg animate-pulse">
+                <div className="bg-red-900/30 border border-red-800 text-red-400 text-center text-sm p-3 rounded-none animate-pulse">
                     {error}
                 </div>
             )}
@@ -262,7 +254,7 @@ const App: React.FC = () => {
             <button 
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#00e676] hover:bg-[#00c853] text-black font-bold py-4 rounded-xl shadow-lg shadow-green-900/10 flex justify-center items-center gap-2 transition-transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-[#00e676] hover:bg-[#00c853] text-black font-bold py-3 flex justify-center items-center gap-2 transition-transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? <Loader2 className="animate-spin" /> : <LogIn size={18} />} 
               ENTRAR
@@ -285,32 +277,32 @@ const App: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6 w-full max-w-4xl">
                   <button 
                     onClick={() => selectMode('picking')}
-                    className="bg-gray-800 hover:bg-[#4fc3f7]/10 border-2 border-gray-700 hover:border-[#4fc3f7] p-4 md:p-8 rounded-2xl flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-4 transition-all group"
+                    className="bg-gray-900 border border-gray-700 hover:border-[#4fc3f7] hover:bg-gray-800 p-4 md:p-8 flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-4 transition-colors group"
                   >
-                      <div className="bg-gray-700 group-hover:bg-[#4fc3f7] p-3 md:p-6 rounded-full transition-colors shrink-0">
-                          <Package className="w-6 h-6 md:w-10 md:h-10 text-white" />
+                      <div className="text-white group-hover:text-[#4fc3f7] transition-colors shrink-0">
+                          <Package className="w-8 h-8 md:w-12 md:h-12" />
                       </div>
-                      <h3 className="text-lg md:text-2xl font-bold">Picking</h3>
+                      <h3 className="text-lg md:text-xl font-bold tracking-wider">PICKING</h3>
                   </button>
 
                   <button 
                     onClick={() => selectMode('receiving')}
-                    className="bg-gray-800 hover:bg-[#00e676]/10 border-2 border-gray-700 hover:border-[#00e676] p-4 md:p-8 rounded-2xl flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-4 transition-all group"
+                    className="bg-gray-900 border border-gray-700 hover:border-[#00e676] hover:bg-gray-800 p-4 md:p-8 flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-4 transition-colors group"
                   >
-                      <div className="bg-gray-700 group-hover:bg-[#00e676] p-3 md:p-6 rounded-full transition-colors shrink-0">
-                          <Archive className="w-6 h-6 md:w-10 md:h-10 text-white" />
+                      <div className="text-white group-hover:text-[#00e676] transition-colors shrink-0">
+                          <Archive className="w-8 h-8 md:w-12 md:h-12" />
                       </div>
-                      <h3 className="text-lg md:text-2xl font-bold">Entradas</h3>
+                      <h3 className="text-lg md:text-xl font-bold tracking-wider">ENTRADAS</h3>
                   </button>
 
                   <button 
                     onClick={() => selectMode('transfers')}
-                    className="bg-gray-800 hover:bg-purple-500/10 border-2 border-gray-700 hover:border-purple-500 p-4 md:p-8 rounded-2xl flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-4 transition-all group"
+                    className="bg-gray-900 border border-gray-700 hover:border-purple-500 hover:bg-gray-800 p-4 md:p-8 flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-4 transition-colors group"
                   >
-                      <div className="bg-gray-700 group-hover:bg-purple-500 p-3 md:p-6 rounded-full transition-colors shrink-0">
-                          <ArrowLeftRight className="w-6 h-6 md:w-10 md:h-10 text-white" />
+                      <div className="text-white group-hover:text-purple-500 transition-colors shrink-0">
+                          <ArrowLeftRight className="w-8 h-8 md:w-12 md:h-12" />
                       </div>
-                      <h3 className="text-lg md:text-2xl font-bold">Transferências</h3>
+                      <h3 className="text-lg md:text-xl font-bold tracking-wider">TRANSFERÊNCIAS</h3>
                   </button>
               </div>
 
@@ -330,7 +322,7 @@ const App: React.FC = () => {
           {/* Header Buttons (Absolute top-right for quick access in development/prod) */}
           <div className="fixed top-4 right-4 z-[100] flex items-center gap-3">
               {selectedCompany && (
-                <div className="bg-white/90 p-2 rounded-lg shadow-lg border border-white/20 hidden xs:block">
+                <div className="bg-white/90 p-2 rounded-none shadow-lg border border-white/20 hidden xs:block">
                     <img
                         src={selectedCompany.id === '1' ? logoAvac : logoHotelaria}
                         alt={selectedCompany.name}

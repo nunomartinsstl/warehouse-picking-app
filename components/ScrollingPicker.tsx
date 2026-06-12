@@ -127,7 +127,7 @@ export const ScrollingPicker: React.FC<ScrollingPickerProps> = ({ visualLayout, 
     };
 
     const PickerColumn = ({ label, value, max, type }: { label: string, value: number, max: number, type: 'level' | 'column' | 'depth' }) => (
-        <div className="flex flex-col items-center bg-gray-50 dark:bg-gray-800 rounded-lg p-1 w-full">
+        <div className="flex flex-col items-center bg-gray-50 dark:bg-gray-800 rounded-none p-1 w-full">
             <span className="text-[10px] text-gray-500 uppercase font-bold mb-1">{label}</span>
             <button 
                 onClick={() => handleValueChange(type, 'up')}
@@ -154,7 +154,7 @@ export const ScrollingPicker: React.FC<ScrollingPickerProps> = ({ visualLayout, 
     return (
         <div className="grid grid-cols-4 gap-2 w-full">
             {/* Unit Column */}
-            <div className="flex flex-col items-center bg-gray-50 dark:bg-gray-800 rounded-lg p-1 w-full">
+            <div className="flex flex-col items-center bg-gray-50 dark:bg-gray-800 rounded-none p-1 w-full">
                 <span className="text-[10px] text-gray-500 uppercase font-bold mb-1">ID Unidade</span>
                 <button 
                     onClick={() => handleUnitChange('up')}
